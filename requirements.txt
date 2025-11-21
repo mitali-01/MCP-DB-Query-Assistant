@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+requests
+supabase
+pydantic
+streamlit
+transformers
+torch
+python-dotenv
