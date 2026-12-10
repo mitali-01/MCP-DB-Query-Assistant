@@ -73,10 +73,9 @@ exception
 end;
 ```
 ### Why this is safe:
-- Only runs SELECT queries
-- Removes unsafe semicolons
-- Prevents SQL injection
-- Always returns JSON
+- AST-Level Validation to enforce single-statement SELECT queries, an explicit table allowlist (sales), and automatic row limits
+- Least-Privilege Execution: Runs queries inside a PostgreSQL SET LOCAL transaction_read_only = on block under a dedicated role with SELECT-only access to public.sales
+- Timeout Protection: Enforces a 3-second statement_timeout to prevent resource exhaustion from complex generated queries
 
 The repo includes supabase_queries.sql which:
 - Creates the table
